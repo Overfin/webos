@@ -6,15 +6,54 @@
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<main hidden>
-  <img class="logo" src="logo.svg" alt="">
-  <h1 data-text="addServer"></h1>
-  <label for="address" data-text="serverAddress"></label>
-  <input id="address" type="url" autocomplete="off" autocapitalize="off" spellcheck="false">
-  <p id="error" class="error" hidden></p>
-  <button id="connect" type="button" data-text="connect"></button>
-</main>
+<!-- Overfin for Android's two pages: the servers, and adding one. -->
+<div class="column">
+  <div class="banner" role="heading" aria-level="1" aria-label="Overfin">
+    <img src="logo.svg" alt=""><span aria-hidden="true">Overfin</span>
+  </div>
+
+  <section id="servers" hidden>
+    <h2 data-text="servers"></h2>
+    <p id="servers-error" class="error" role="status" hidden></p>
+    <div id="rows"></div>
+    <button id="add" type="button" class="primary" data-text="addServer"></button>
+  </section>
+
+  <section id="connect-page" hidden>
+    <h2 data-text="addServer"></h2>
+    <div class="card form">
+      <label for="address" data-text="serverAddress"></label>
+      <input id="address" type="url" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <p id="error" class="error" role="status" hidden></p>
+      <button id="connect" type="button" class="primary" data-text="connect"></button>
+    </div>
+  </section>
+</div>
+
+<div id="dialog" class="scrim" hidden>
+  <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dialog-title" aria-describedby="dialog-details">
+    <h2 id="dialog-title"></h2>
+    <p id="dialog-details" data-text="removeDetails"></p>
+    <div class="actions">
+      <button id="dialog-cancel" type="button" class="quiet" data-text="cancel"></button>
+      <button id="dialog-remove" type="button" class="quiet danger" data-text="remove"></button>
+    </div>
+  </div>
+</div>
+
+<template id="row">
+  <div class="card row">
+    <button type="button" class="quiet open">
+      <img class="logo" src="logo.svg" alt="">
+      <span class="who"><span class="name"></span><span class="address"></span></span>
+    </button>
+    <div class="divider"></div>
+    <div class="bar"><button type="button" class="quiet danger remove" data-text="remove"></button></div>
+  </div>
+</template>
+
 <script src="origin.js"></script>
+<script src="servers.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
