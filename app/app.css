@@ -1,0 +1,17 @@
+/* Overfin for Android's colors. */
+html { background: #0C0D11; color: #ECECF0; font-family: system-ui, sans-serif; font-size: 28px; }
+body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+main { width: 32rem; display: flex; flex-direction: column; }
+main[hidden] { display: none; }
+.logo { width: 5rem; height: 5rem; align-self: center; margin-bottom: 1rem; }
+h1 { font-size: 1.6rem; font-weight: 600; text-align: center; margin: 0 0 2rem; }
+label { color: #A1A4AD; margin-bottom: .5rem; }
+input, button { font: inherit; border-radius: 12px; }
+input { background: #16181E; color: #ECECF0; border: 2px solid #636C81; padding: .6rem .9rem; }
+input::placeholder { color: #848896; }
+button { margin-top: 1.5rem; background: #6AA8FF; color: #0B1020; border: 0; padding: .7rem; font-weight: 600; }
+button:disabled { opacity: .6; }
+/* The focus ring, round as the fields are: Chrome before 94 draws outlines square. */
+input:focus, button:focus { outline: none; box-shadow: 0 0 0 3px #0C0D11, 0 0 0 7px #6AA8FF; }
+.error { color: #FF6B6B; margin: 1rem 0 0; }
+.error[hidden] { display: none; }

@@ -1,0 +1,34 @@
+# Overfin for webOS
+
+The Overfin app for LG TVs (webOS). It asks for a server's address, checks
+that it's an Overfin server, then shows that server's own site. The site
+comes from the server, so it updates with it: an app release is only needed
+when the app's own part changes. Later launches open the server straight
+away.
+
+Addresses must use https, but for a private network's address written as
+such (as `192.168.1.10`, a server's gateway on its LAN), which may be plain
+http: the same rules as [Overfin for Android](https://github.com/Overfin/android).
+
+The check asks the server's `/api/v1/info`, which webOS's browser labels a
+cross-site request: servers answer it from the version after Overfin v0.12.0.
+
+## Build
+
+With the webOS CLI (`@webos-tools/cli`, Node 20 or later):
+
+```
+node --test
+ares-package --no-minify app
+```
+
+To try it on a TV in Developer Mode, registered with `ares-setup-device`:
+
+```
+ares-install --device <name> io.github.overfin.webos_0.1.0_all.ipk
+ares-launch --device <name> io.github.overfin.webos
+```
+
+## License
+
+MIT.
