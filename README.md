@@ -34,6 +34,10 @@ ares-install --device <name> io.github.overfin.webos_0.2.0_all.ipk
 ares-launch --device <name> io.github.overfin.webos
 ```
 
+## How it's made
+
+Overfin for webOS's maintainer defines its product vision, architecture, security model and engineering rules, and retains authority over design decisions. Claude (Anthropic's AI) writes most of the code within those rules. Claude's commits carry a `Co-Authored-By: Claude` trailer. The code is checked by its automated tests. It hasn't had an independent security review yet.
+
 ## License
 
 MIT.
