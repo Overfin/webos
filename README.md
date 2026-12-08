@@ -6,6 +6,9 @@ address, checks that it's an Overfin server, then shows that server's own
 site. The site comes from the server, so it updates with it: an app release
 is only needed when the app's own part changes.
 
+Not here yet from the Android app: its Licenses page and its home-screen
+shortcut to one server.
+
 It can hold several servers, each with its own account. With none yet, the
 app opens on adding one; otherwise on its list of servers, to open, add or
 remove one. Removing a server takes it off the list; its sign-in stays on
