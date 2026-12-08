@@ -15,8 +15,10 @@ Addresses must use https, but for a private network's address written as
 such (as `192.168.1.10`, a server's gateway on its LAN), which may be plain
 http: the same rules as Overfin for Android.
 
-The check asks the server's `/api/v1/info`, which webOS's browser labels a
-cross-site request: servers answer it from the version after Overfin v0.12.0.
+The check asks the server's `/api/v1/info`, and the list shows each server's
+logo from its `/api/v1/branding`. webOS's browser labels both cross-site
+requests, which servers answer from Overfin 0.13.0; an older server can't
+be added.
 
 ## Build
 
