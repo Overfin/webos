@@ -35,7 +35,7 @@ ares-package --no-minify app
 To try it on a TV in Developer Mode, registered with `ares-setup-device`:
 
 ```
-ares-install --device <name> io.github.overfin.webos_0.2.0_all.ipk
+ares-install --device <name> io.github.overfin.webos_0.2.1_all.ipk
 ares-launch --device <name> io.github.overfin.webos
 ```
 
