@@ -2,7 +2,8 @@
 
 /**
  * privateAddress tells whether host is an IP address of a private network, written as such: 10/8,
- * 172.16/12, 192.168/16, 100.64/10 (the shared range VPNs use), and unique-local IPv6 (fc00::/7).
+ * 172.16/12, 192.168/16, 100.64/10 (the shared range VPNs use), unique-local IPv6 (fc00::/7), and the
+ * machine's own (127/8, ::1).
  * A name is never one: what it stands for can't be checked here, nor stays the same.
  */
 function privateAddress(host) {
@@ -11,11 +12,13 @@ function privateAddress(host) {
     var b = m.slice(1).map(Number);
     if (b.some(function (n) { return n > 255; })) return false;
     return b[0] === 10 || (b[0] === 172 && b[1] >= 16 && b[1] <= 31) || (b[0] === 192 && b[1] === 168) ||
-      (b[0] === 100 && b[1] >= 64 && b[1] <= 127);
+      (b[0] === 100 && b[1] >= 64 && b[1] <= 127) || b[0] === 127;
   }
   // An IPv6 literal, as URL writes it: [fd00::1].
   var v6 = /^\[([0-9a-f:.]+)\]$/.exec(host);
   if (!v6) return false;
+  // ::1 however written: nothing but zeros before its last 1.
+  if (/^[0:]*:0*1$/.test(v6[1])) return true;
   var first = v6[1].split(':')[0];
   return first !== '' && (parseInt(first, 16) & 0xfe00) === 0xfc00;
 }
