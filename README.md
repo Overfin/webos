@@ -45,4 +45,4 @@ Overfin for webOS's maintainer defines its product vision, architecture, securit
 
 ## License
 
-MIT.
+Copyright © 2026 The Overfin contributors. Licensed under the [GNU Affero General Public License, version 3](LICENSE) only (AGPL-3.0-only).
